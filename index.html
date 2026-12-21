@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="VaniForge - a local-first AI voice workspace by Anish Kumar Sah. Speak, design voices, build profiles, dictate, dub, narrate and create sound.">
+<title>VaniForge - AI Voice Workspace</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">V</div>
+      <div>
+        <div class="brand-name">VaniForge</div>
+        <div class="brand-sub">AI Voice Workspace</div>
+      </div>
+    </div>
+    <nav class="nav" id="mainNav" aria-label="Main">
+      <button data-view="overview" class="nav-btn active">Overview</button>
+      <button data-view="speak" class="nav-btn">Speak</button>
+      <button data-view="design" class="nav-btn">Design</button>
+      <button data-view="profiles" class="nav-btn">Profiles</button>
+      <button data-view="dictate" class="nav-btn">Dictate</button>
+      <button data-view="dub" class="nav-btn">Dub</button>
+      <button data-view="narrate" class="nav-btn">Narrate</button>
+      <button data-view="sound" class="nav-btn">Sound Lab</button>
+      <button data-view="library" class="nav-btn">Library</button>
+      <button data-view="engines" class="nav-btn">Engines</button>
+      <button data-view="settings" class="nav-btn">Settings</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="owner-line">By Anish Kumar Sah</div>
+      <div class="version-line">Version 1.0.0</div>
+      <div class="backend-pill" id="backendPill">Backend: checking</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="viewTitle">Overview</h1>
+        <p id="viewSubtitle" class="muted">Your local-first voice workspace.</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="status-chip" id="speechStatus">Speech ready</span>
+      </div>
+    </header>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Overview -->
+    <section class="view active" id="view-overview">
+      <div class="grid stats-grid">
+        <div class="card stat-card"><div class="stat-value" id="statProjects">0</div><div class="stat-label">Projects</div></div>
+        <div class="card stat-card"><div class="stat-value" id="statProfiles">0</div><div class="stat-label">Voice profiles</div></div>
+        <div class="card stat-card"><div class="stat-value" id="statJobs">0</div><div class="stat-label">Narration jobs</div></div>
+        <div class="card stat-card"><div class="stat-value" id="statSegments">0</div><div class="stat-label">Dub segments</div></div>
+      </div>
+      <div class="card">
+        <h2>Quick actions</h2>
+        <div class="btn-row">
+          <button class="btn primary" data-goto="speak">Speak text</button>
+          <button class="btn" data-goto="design">Design a voice</button>
+          <button class="btn" data-goto="profiles">Create a profile</button>
+          <button class="btn" data-goto="dictate">Start dictation</button>
+          <button class="btn" data-goto="dub">Dub a video</button>
+          <button class="btn" data-goto="narrate">Narrate a script</button>
+        </div>
+      </div>
+      <div class="grid two-col">
+        <div class="card">
+          <h2>What VaniForge does</h2>
+          <ul class="feature-list">
+            <li>Speak text in dozens of languages with system and neural voices.</li>
+            <li>Design a voice from a plain-language description.</li>
+            <li>Build consent-based voice profiles from reference recordings.</li>
+            <li>Dictate live, transcribe files, and export subtitles.</li>
+            <li>Dub videos with timed, translated, timing-checked segments.</li>
+            <li>Narrate long scripts as a managed batch queue.</li>
+            <li>Generate calm sound beds and metronomes as WAV files.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>Honest capability notes</h2>
+          <p class="muted">Browser speech works instantly with no install. Neural MP3 downloads and file transcription run through the optional local backend. Voice profiles in the browser use profile-based voice matching; true neural voice cloning needs a neural engine connected through the backend. Only build profiles for voices you own or have clear consent to use, and disclose AI-generated speech where it matters.</p>
+          <div class="btn-row">
+            <button class="btn" data-goto="engines">Check engines</button>
+            <button class="btn" data-goto="library">Open library</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speak -->
+    <section class="view" id="view-speak">
+      <div class="card">
+        <h2>Text to speech</h2>
+        <label class="field-label" for="speakText">Text</label>
+        <textarea id="speakText" rows="7" placeholder="Type or paste text here. Insert [pause 500] for a half-second pause.">Welcome to VaniForge. This is your local-first voice workspace. [pause 500] Type anything here and press Play.</textarea>
+        <div class="meta-row"><span id="speakCount">0 characters</span><span id="speakEstimate">About 0 seconds</span></div>
+        <div class="grid form-grid">
+          <div>
+            <label class="field-label" for="speakLang">Language</label>
+            <select id="speakLang"></select>
+          </div>
+          <div>
+            <label class="field-label" for="speakVoice">System voice</label>
+            <select id="speakVoice"></select>
+          </div>
+          <div>
+            <label class="field-label" for="speakProfile">Apply profile</label>
+            <select id="speakProfile"><option value="">No profile</option></select>
+          </div>
+        </div>
+        <div class="grid form-grid">
+          <div><label class="field-label" for="speakRate">Rate <span id="rateVal">1.00</span></label><input type="range" id="speakRate" min="0.5" max="2" step="0.05" value="1"></div>
+          <div><label class="field-label" for="speakPitch">Pitch <span id="pitchVal">1.00</span></label><input type="range" id="speakPitch" min="0.5" max="2" step="0.05" value="1"></div>
+          <div><label class="field-label" for="speakVolume">Volume <span id="volumeVal">1.00</span></label><input type="range" id="speakVolume" min="0" max="1" step="0.05" value="1"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="speakPlay">Play</button>
+          <button class="btn" id="speakPause">Pause</button>
+          <button class="btn" id="speakResume">Resume</button>
+          <button class="btn danger" id="speakStop">Stop</button>
+          <button class="btn" id="speakDownload">Download MP3 (backend)</button>
+          <button class="btn" id="speakSaveProject">Save as project</button>
+        </div>
+        <p class="muted small" id="speakBackendNote">MP3 download uses the local backend at 127.0.0.1:8000. If it is offline, start it with the backend instructions and try again.</p>
+        <div class="queue-box">
+          <h3>Sentence queue</h3>
+          <ol id="speakQueue" class="queue-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design -->
+    <section class="view" id="view-design">
+      <div class="card">
+        <h2>Voice design</h2>
+        <p class="muted">Describe the voice you want. VaniForge maps description words to pitch, rate, and a matching system voice.</p>
+        <label class="field-label" for="designDesc">Description</label>
+        <textarea id="designDesc" rows="3" placeholder="Example: warm, calm narrator voice, mature and soft"></textarea>
+        <div class="btn-row" id="designChips">
+          <button class="chip" data-word="warm">warm</button>
+          <button class="chip" data-word="deep">deep</button>
+          <button class="chip" data-word="bright">bright</button>
+          <button class="chip" data-word="calm">calm</button>
+          <button class="chip" data-word="energetic">energetic</button>
+          <button class="chip" data-word="narrator">narrator</button>
+          <button class="chip" data-word="news">news</button>
+          <button class="chip" data-word="young">young</button>
+          <button class="chip" data-word="mature">mature</button>
+          <button class="chip" data-word="soft">soft</button>
+          <button class="chip" data-word="bold">bold</button>
+        </div>
+        <div class="grid form-grid">
+          <div><label class="field-label" for="designLang">Language</label><select id="designLang"></select></div>
+          <div><label class="field-label" for="designName">Preset name</label><input type="text" id="designName" placeholder="My narrator voice"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="designApply">Apply design</button>
+          <button class="btn" id="designPreview">Preview</button>
+          <button class="btn" id="designSave">Save preset</button>
+          <button class="btn" id="designUseSpeak">Use in Speak</button>
+        </div>
+        <div class="result-box" id="designResult">No design applied yet.</div>
+        <h3>Saved presets</h3>
+        <div id="designPresets" class="list-box"></div>
+      </div>
+    </section>
+
+    <!-- Profiles -->
+    <section class="view" id="view-profiles">
+      <div class="card">
+        <h2>Voice profiles</h2>
+        <p class="muted">Record or upload a short reference recording. VaniForge estimates its median pitch and builds a profile for profile-based voice matching in Speak. For true neural voice cloning, connect a neural engine through the backend. Only create profiles for your own voice or a voice you have clear consent to use.</p>
+        <div class="grid form-grid">
+          <div><label class="field-label" for="profileName">Profile name</label><input type="text" id="profileName" placeholder="My voice"></div>
+          <div><label class="field-label" for="profileLang">Language</label><select id="profileLang"></select></div>
+          <div><label class="field-label" for="profileFile">Reference audio file</label><input type="file" id="profileFile" accept="audio/*"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="profileRecord">Record reference</button>
+          <button class="btn danger" id="profileStopRecord" disabled>Stop recording</button>
+          <span class="status-chip" id="profileRecordStatus">Not recording</span>
+        </div>
+        <audio id="profileAudio" controls class="audio-player"></audio>
+        <div class="result-box" id="profileAnalysis">No reference analysed yet. Record or upload audio, then analyse.</div>
+        <div class="btn-row">
+          <button class="btn" id="profileAnalyse">Analyse reference</button>
+        </div>
+        <label class="check-row"><input type="checkbox" id="profileConsent"> I confirm this is my voice, or I have clear consent from the voice owner to create and use this profile.</label>
+        <div class="btn-row">
+          <button class="btn primary" id="profileSave">Save profile</button>
+        </div>
+        <h3>Saved profiles</h3>
+        <div id="profileList" class="list-box"></div>
+      </div>
+    </section>
+
+    <!-- Dictate -->
+    <section class="view" id="view-dictate">
+      <div class="card">
+        <h2>Dictate and transcribe</h2>
+        <div class="grid form-grid">
+          <div><label class="field-label" for="dictateLang">Dictation language</label><select id="dictateLang"></select></div>
+          <div><label class="field-label" for="transcribeFile">Audio file for backend transcription</label><input type="file" id="transcribeFile" accept="audio/*,video/*"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="dictateStart">Start dictation</button>
+          <button class="btn danger" id="dictateStop" disabled>Stop dictation</button>
+          <button class="btn" id="transcribeUpload">Transcribe file (backend)</button>
+          <span class="status-chip" id="dictateStatus">Dictation idle</span>
+        </div>
+        <p class="muted small" id="dictateSupport"></p>
+        <label class="field-label" for="dictateText">Transcript</label>
+        <textarea id="dictateText" rows="8" placeholder="Dictated or transcribed text appears here. You can edit it before exporting."></textarea>
+        <h3>Timed segments</h3>
+        <div id="dictateSegments" class="list-box"></div>
+        <div class="btn-row">
+          <button class="btn" id="dictateAddSegment">Add current text as segment</button>
+          <button class="btn" id="dictateExportTxt">Export TXT</button>
+          <button class="btn" id="dictateExportSrt">Export SRT</button>
+          <button class="btn" id="dictateExportVtt">Export VTT</button>
+          <button class="btn" id="dictateClear">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dub -->
+    <section class="view" id="view-dub">
+      <div class="card">
+        <h2>Video dubbing</h2>
+        <div class="grid form-grid">
+          <div><label class="field-label" for="dubVideoFile">Video file</label><input type="file" id="dubVideoFile" accept="video/*"></div>
+          <div><label class="field-label" for="dubSourceLang">Source language</label><select id="dubSourceLang"></select></div>
+          <div><label class="field-label" for="dubTargetLang">Target language</label><select id="dubTargetLang"></select></div>
+        </div>
+        <video id="dubVideo" controls class="video-player"></video>
+        <div class="meta-row"><span id="dubVideoTime">Video time: 0.0s</span><span>Use the current time to set segment bounds.</span></div>
+        <h3>New segment</h3>
+        <div class="grid form-grid">
+          <div><label class="field-label" for="segStart">Start (seconds)</label><input type="number" id="segStart" step="0.1" min="0" value="0"></div>
+          <div><label class="field-label" for="segEnd">End (seconds)</label><input type="number" id="segEnd" step="0.1" min="0" value="3"></div>
+        </div>
+        <label class="field-label" for="segSource">Source text</label>
+        <textarea id="segSource" rows="2" placeholder="Original spoken line"></textarea>
+        <label class="field-label" for="segTranslated">Translated text</label>
+        <textarea id="segTranslated" rows="2" placeholder="Dub line in the target language"></textarea>
+        <div class="btn-row">
+          <button class="btn" id="segUseTime">Use video time as start</button>
+          <button class="btn" id="segTranslate">Translate source</button>
+          <button class="btn primary" id="segAdd">Add segment</button>
+          <button class="btn" id="segPreview">Preview dub line</button>
+        </div>
+        <div class="result-box" id="segFit">Timing fit will appear here.</div>
+        <h3>Segments</h3>
+        <div id="dubSegments" class="list-box"></div>
+        <div class="btn-row">
+          <button class="btn" id="dubExportSrt">Export SRT</button>
+          <button class="btn" id="dubExportVtt">Export VTT</button>
+          <button class="btn" id="dubExportJson">Export JSON</button>
+          <button class="btn" id="dubSaveProject">Save as project</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Narrate -->
+    <section class="view" id="view-narrate">
+      <div class="card">
+        <h2>Narrate and batch</h2>
+        <label class="field-label" for="narrateTitle">Project title</label>
+        <input type="text" id="narrateTitle" placeholder="Chapter one narration">
+        <label class="field-label" for="narrateScript">Long script</label>
+        <textarea id="narrateScript" rows="10" placeholder="Paste a long script. Lines starting with # become chapter headings."></textarea>
+        <div class="grid form-grid">
+          <div><label class="field-label" for="narrateLang">Language</label><select id="narrateLang"></select></div>
+          <div><label class="field-label" for="narrateVoice">System voice</label><select id="narrateVoice"></select></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="narrateBuild">Build batch queue</button>
+          <button class="btn" id="narratePlayAll">Play queue</button>
+          <button class="btn danger" id="narrateStop">Stop queue</button>
+          <button class="btn" id="narrateExport">Export project JSON</button>
+          <button class="btn" id="narrateSaveProject">Save as project</button>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="narrateProgress"></div></div>
+        <div class="meta-row"><span id="narrateProgressText">No queue built yet.</span></div>
+        <div id="narrateQueue" class="list-box"></div>
+      </div>
+    </section>
+
+    <!-- Sound Lab -->
+    <section class="view" id="view-sound">
+      <div class="card">
+        <h2>Sound Lab</h2>
+        <p class="muted">Generate original sound beds in your browser and download them as WAV files.</p>
+        <div class="grid form-grid">
+          <div>
+            <label class="field-label" for="soundKind">Generator</label>
+            <select id="soundKind">
+              <option value="drone">Calm drone</option>
+              <option value="rain">Filtered noise rain</option>
+              <option value="metronome">Metronome</option>
+            </select>
+          </div>
+          <div><label class="field-label" for="soundSeconds">Length (seconds)</label><input type="number" id="soundSeconds" min="2" max="120" value="20"></div>
+          <div><label class="field-label" for="soundBpm">Metronome BPM</label><input type="number" id="soundBpm" min="40" max="220" value="90"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="soundPlay">Play preview</button>
+          <button class="btn danger" id="soundStop">Stop preview</button>
+          <button class="btn" id="soundDownload">Download WAV</button>
+        </div>
+        <div class="result-box" id="soundStatus">Sound Lab ready.</div>
+      </div>
+    </section>
+
+    <!-- Library -->
+    <section class="view" id="view-library">
+      <div class="card">
+        <h2>Library</h2>
+        <div class="grid form-grid">
+          <div><label class="field-label" for="projectName">New project name</label><input type="text" id="projectName" placeholder="My narration project"></div>
+          <div>
+            <label class="field-label" for="projectType">Type</label>
+            <select id="projectType">
+              <option value="speak">Speak</option>
+              <option value="dub">Dub</option>
+              <option value="narrate">Narrate</option>
+              <option value="dictate">Dictate</option>
+              <option value="general">General</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="projectCreate">Create project</button>
+          <button class="btn" id="libraryExport">Export library JSON</button>
+          <label class="btn file-btn">Import library JSON<input type="file" id="libraryImport" accept="application/json" hidden></label>
+        </div>
+        <div id="projectList" class="list-box"></div>
+      </div>
+    </section>
+
+    <!-- Engines -->
+    <section class="view" id="view-engines">
+      <div class="card">
+        <h2>Engines</h2>
+        <div class="btn-row">
+          <button class="btn primary" id="enginesRefresh">Refresh backend status</button>
+          <span class="status-chip" id="enginesStatus">Not checked yet</span>
+        </div>
+        <div class="grid engine-grid" id="engineCards"></div>
+        <div class="result-box" id="enginesDetail">Start the backend, then refresh to see installed engines.</div>
+        <h3>Backend setup</h3>
+        <pre class="code-block">cd backend
+pip install -r requirements.txt
+uvicorn main:app --host 127.0.0.1 --port 8000</pre>
+        <p class="muted small" id="desktopPlatformLine"></p>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="view" id="view-settings">
+      <div class="card">
+        <h2>Settings</h2>
+        <div class="grid form-grid">
+          <div><label class="field-label" for="settingsOwner">Owner</label><input type="text" id="settingsOwner" value="Anish Kumar Sah" readonly></div>
+          <div><label class="field-label" for="settingsLang">Default language</label><select id="settingsLang"></select></div>
+          <div><label class="field-label" for="settingsAccent">Accent colour</label><input type="color" id="settingsAccent" value="#2dd4bf"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="settingsSave">Save settings</button>
+          <button class="btn danger" id="settingsResetData">Reset local data</button>
+        </div>
+        <div class="result-box" id="settingsResult">Settings are stored only in this browser.</div>
+        <p class="muted small" id="settingsPlatformLine"></p>
+        <h3>About</h3>
+        <p class="muted">VaniForge version 1.0.0, created by Anish Kumar Sah. A local-first voice workspace for speaking, designing voices, building consent-based profiles, dictation, dubbing, narration, and sound generation. See LICENSE.md in the project for licence terms, and docs/VOICE-CONSENT.md for voice-use guidance.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

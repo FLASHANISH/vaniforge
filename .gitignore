@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Electron / Capacitor
+node_modules/
+dist/
+out/
+android/
+ios/
+.capacitor/
+
+# Media and local data
+*.mp3
+*.wav
+*.webm
+*.mp4
+*.mov
+recordings/
+uploads/
+
+# Environment and secrets
+.env
+.env.*
+*.key
+*.pem
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,9 @@
+services:
+  vaniforge:
+    build: .
+    container_name: vaniforge
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      - VANIFORGE_WHISPER_MODEL=small
