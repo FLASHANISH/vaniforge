@@ -9,6 +9,24 @@ generate original sound beds - from one workspace that runs on your own
 device, with an optional local backend for neural speech downloads and file
 transcription.
 
+## Download
+
+Ready-to-install builds for every platform are on the Releases page:
+
+**[Download VaniForge](https://github.com/FLASHANISH/vaniforge/releases/latest)**
+
+| Platform | File |
+| --- | --- |
+| Windows 10/11 | `VaniForge-1.0.0-Windows-Setup.exe` |
+| Android | `VaniForge-1.0.0-Android.apk` |
+| macOS | `VaniForge-1.0.0-macOS.dmg` |
+| Linux | `VaniForge-1.0.0-Linux.AppImage` / `VaniForge-1.0.0-Linux.deb` |
+| iPhone / iPad | Install the web version as a PWA (Add to Home Screen) |
+| Web / Server | Run from source below, or `docker compose up -d` |
+
+Step-by-step install instructions: [docs/DOWNLOAD.md](docs/DOWNLOAD.md).
+A simple download page is included as `download.html`.
+
 ## Features
 
 - **Speak** - Text-to-speech with a system voice picker, about 50 languages,
