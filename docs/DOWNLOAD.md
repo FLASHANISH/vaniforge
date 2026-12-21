@@ -50,13 +50,21 @@ Android App Bundle with your own keystore - see `docs/PLATFORMS.md`.
 Apple requires a paid Apple Developer account and a signed build for iOS
 distribution, so there is no direct IPA download. Two options:
 
-- Open the web version in Safari and use **Share -> Add to Home Screen**
-  to install VaniForge as a PWA.
+- Open **https://flashanish.github.io/vaniforge/** in Safari and use
+  **Share -> Add to Home Screen** to install VaniForge as a PWA. The same
+  link works in Android Chrome (**Install app**) and desktop browsers.
 - Build from source with Capacitor and Xcode - see `docs/PLATFORMS.md`.
 
 ## Web (no install)
 
-Run the static app in any modern browser:
+Try it instantly in any modern browser - no download needed:
+
+**https://flashanish.github.io/vaniforge/**
+
+Download page with direct installer buttons:
+https://flashanish.github.io/vaniforge/download.html
+
+Or run the static app locally:
 
 ```sh
 git clone https://github.com/FLASHANISH/vaniforge.git

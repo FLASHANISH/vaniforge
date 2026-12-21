@@ -131,7 +131,7 @@
           <button class="btn" id="speakDownload">Download MP3 (backend)</button>
           <button class="btn" id="speakSaveProject">Save as project</button>
         </div>
-        <p class="muted small" id="speakBackendNote">MP3 download uses the local backend at 127.0.0.1:8000. If it is offline, start it with the backend instructions and try again.</p>
+        <p class="muted small" id="speakBackendNote">MP3 download uses the optional backend (local by default; set a Backend URL in Settings for a hosted build). If it is offline, start it with the backend instructions and try again.</p>
         <div class="queue-box">
           <h3>Sentence queue</h3>
           <ol id="speakQueue" class="queue-list"></ol>
@@ -374,6 +374,7 @@ uvicorn main:app --host 127.0.0.1 --port 8000</pre>
           <div><label class="field-label" for="settingsOwner">Owner</label><input type="text" id="settingsOwner" value="Anish Kumar Sah" readonly></div>
           <div><label class="field-label" for="settingsLang">Default language</label><select id="settingsLang"></select></div>
           <div><label class="field-label" for="settingsAccent">Accent colour</label><input type="color" id="settingsAccent" value="#2dd4bf"></div>
+          <div><label class="field-label" for="settingsBackendUrl">Backend URL (optional)</label><input type="text" id="settingsBackendUrl" placeholder="Leave empty for local / same origin, or https://your-server"></div>
         </div>
         <div class="btn-row">
           <button class="btn primary" id="settingsSave">Save settings</button>

@@ -3,7 +3,30 @@
 // Browser speech features work with no install; the optional local backend
 // adds neural MP3 downloads and file transcription.
 
-const BACKEND_BASE = "http://127.0.0.1:8000";
+// Backend address resolution:
+// 1. A backend URL saved in Settings always wins.
+// 2. Local runs (file, localhost, desktop app) use the local backend.
+// 3. Hosted web builds use the same origin, where the Docker backend serves
+//    /health next to the app; on static-only hosting that check returns 404
+//    and the app honestly reports the backend as offline instead of probing
+//    the visitor's own machine.
+function resolveBackendBase() {
+  try {
+    const raw = localStorage.getItem("vaniforge.settings");
+    const saved = raw ? JSON.parse(raw) : null;
+    if (saved && typeof saved.backendUrl === "string" && saved.backendUrl.trim()) {
+      return saved.backendUrl.trim().replace(/\/+$/, "");
+    }
+  } catch (err) { /* fall through to defaults */ }
+  const host = window.location.hostname;
+  const protocol = window.location.protocol;
+  if (protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "") {
+    return "http://127.0.0.1:8000";
+  }
+  return "";
+}
+
+let BACKEND_BASE = resolveBackendBase();
 
 const LANGUAGES = [
   ["en-US", "English (US)"], ["en-GB", "English (UK)"], ["en-IN", "English (India)"],
@@ -1161,7 +1184,7 @@ async function refreshEngines() {
   });
   $("enginesDetail").textContent = backendUp
     ? "Backend " + health.app + " " + health.version + " is online. Engines: " + JSON.stringify(health.engines)
-    : "Backend is offline. Start it with: cd backend && uvicorn main:app --host 127.0.0.1 --port 8000";
+    : "Backend is offline. Local: start it with cd backend && uvicorn main:app --host 127.0.0.1 --port 8000. Hosted web build: set your backend URL in Settings, or run the Docker server which serves the app and backend together.";
   showDesktopPlatform();
 }
 
@@ -1199,6 +1222,7 @@ function init() {
     .forEach((id) => fillLanguageSelect($(id), settings.lang));
   $("dubTargetLang").value = "hi-IN";
   $("settingsAccent").value = settings.accent || "#2dd4bf";
+  $("settingsBackendUrl").value = settings.backendUrl || "";
 
   if (synth) {
     refreshVoices();
@@ -1490,9 +1514,12 @@ function init() {
   $("settingsSave").addEventListener("click", () => {
     settings.lang = $("settingsLang").value;
     settings.accent = $("settingsAccent").value;
+    settings.backendUrl = $("settingsBackendUrl").value.trim().replace(/\/+$/, "");
     saveJSON(LS_KEYS.settings, settings);
+    BACKEND_BASE = resolveBackendBase();
     applyAccent();
-    $("settingsResult").textContent = "Settings saved. Default language " + settings.lang + ".";
+    refreshEngines();
+    $("settingsResult").textContent = "Settings saved. Default language " + settings.lang + ". Backend: " + (BACKEND_BASE || "same origin (hosted)") + ".";
     toast("Settings saved.");
   });
   $("settingsResetData").addEventListener("click", () => {

@@ -27,6 +27,10 @@ Ready-to-install builds for every platform are on the Releases page:
 Step-by-step install instructions: [docs/DOWNLOAD.md](docs/DOWNLOAD.md).
 A simple download page is included as `download.html`.
 
+Try it in the browser without installing anything:
+**https://flashanish.github.io/vaniforge/** (download page:
+https://flashanish.github.io/vaniforge/download.html)
+
 ## Features
 
 - **Speak** - Text-to-speech with a system voice picker, about 50 languages,
